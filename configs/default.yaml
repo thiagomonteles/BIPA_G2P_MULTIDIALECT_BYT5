@@ -1,0 +1,33 @@
+# Configuracao padrao do treinamento BIPA G2P ByT5
+
+# Dataset
+dataset_path: "data/raw/por_bz_com_dialeto_geral.tsv"
+
+# Modelo
+model_name: "google/byt5-small"
+
+# Tokenizacao
+max_input_length: 50
+max_output_length: 35
+
+# Treinamento
+seed: 42
+num_epochs: 10
+learning_rate: 1.5e-4
+batch_size: 96
+gradient_accumulation_steps: 2
+warmup_ratio: 0.1
+weight_decay: 0.05
+label_smoothing: 0.1
+
+# Avaliacao
+eval_sample_size: 2000
+
+# Saida
+output_dir: "output"
+save_dir: "models/bipa-g2p-byt5-final"
+
+# Wandb
+wandb_project: "bipa-g2p-byt5"
+run_name: "byt5-small-g2p-multidialetos"
+report_to: "wandb"
