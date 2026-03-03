@@ -1,10 +1,13 @@
 # BIPA G2P ByT5
 
-![BIPA ByT5 Architecture](Figs/BIPA_Byt5.png)
+<img src="Figs/BIPA_Byt5.png" alt="BIPA ByT5 Architecture" width="600"/>
 
 Multidialect Grapheme-to-Phoneme (G2P) model for Brazilian Portuguese, based on **ByT5-small** (byte-level T5).
 
 The model takes a word plus a dialect tag and returns its phonemic transcription in IPA. It supports six Brazilian Portuguese dialectal variants derived from the BIPA dataset (Brazilian IPA phonetic base).
+
+[![Model on Hugging Face](https://img.shields.io/badge/🤗%20Model-BIPA--G2P--ByT5-blue?style=for-the-badge)](https://huggingface.co/thiagomonteles/BIPA_g2p_Multidialect_Byt5)
+[![Dataset on Hugging Face](https://img.shields.io/badge/🤗%20Dataset-BIPA-orange?style=for-the-badge)](https://huggingface.co/datasets/thiagomonteles/BIPA)
 
 ## Supported dialects
 
@@ -71,8 +74,8 @@ python -m scripts.predict --model_dir models/bipa-g2p-byt5-final --palavra "esc�
 
 Expected output:
 ```
-Entrada:  [rio-de-janeiro] escândalo
-Fonemas:  isˈkɐ̃.da.lu
+Entrada:  [regiao-sul] noite
+Fonemas:  ˈnoɪ̯.te
 ```
 
 ## Metrics
@@ -82,4 +85,3 @@ The model is evaluated with **PER (Phoneme Error Rate)** and **PER Min**, which 
 ## YAML configuration
 
 All hyperparameters can be adjusted in `configs/default.yaml`. To use Weights & Biases, set the `WANDB_API_KEY` environment variable.
-
